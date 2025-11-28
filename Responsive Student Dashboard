@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+
+<style>
+/* MAIN LAYOUT */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 60px 1fr;
+  grid-template-areas:
+    "sidebar topbar"
+    "sidebar main";
+  height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  grid-area: sidebar;
+  background: #1e1e2f;
+  color: white;
+  padding: 20px;
+}
+
+.sidebar h2 { margin-top: 0; }
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+.sidebar ul li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+}
+
+/* TOPBAR */
+.topbar {
+  grid-area: topbar;
+  background: #f4f4f4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 2px solid #ddd;
+}
+
+/* MAIN CONTENT */
+.main {
+  grid-area: main;
+  background: #fafafa;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* CARDS SECTION (QUICK STATS) */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* NOTIFICATIONS & RECENT ACTIVITIES */
+.section-box {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+/* RESPONSIVE (FOR MOBILE) */
+@media (max-width: 768px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+    grid-template-rows: 60px 1fr;
+    grid-template-areas:
+      "topbar"
+      "main";
+  }
+  .sidebar {
+    display: none; /* Hide sidebar on small screens */
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+  <div class="sidebar">
+    <h2>Student Panel</h2>
+    <ul>
+      <li>Courses</li>
+      <li>Marks</li>
+      <li>Notifications</li>
+      <li>Profile</li>
+      <li>Settings</li>
+    </ul>
+  </div>
+
+  <div class="topbar">
+    <span>Dashboard</span>
+    <span>User 🔔</span>
+  </div>
+
+  <div class="main">
+
+    <div class="cards">
+      <div class="card"><h3>Total Courses</h3><p>6</p></div>
+      <div class="card"><h3>Average Marks</h3><p>87%</p></div>
+      <div class="card"><h3>New Alerts</h3><p>3</p></div>
+      <div class="card"><h3>Pending Tasks</h3><p>2</p></div>
+    </div>
+
+    <div class="section-box">
+      <h3>🔔 Notifications</h3>
+      <p>• New assignment posted</p>
+      <p>• Exam result available</p>
+      <p>• Course updated</p>
+    </div>
+
+    <div class="section-box">
+      <h3>🕒 Recent Activities</h3>
+      <p>• Viewed Math course</p>
+      <p>• Submitted Science quiz</p>
+      <p>• Checked marks</p>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
